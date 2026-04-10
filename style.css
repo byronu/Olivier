@@ -1,0 +1,184 @@
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --work-color: #00d474;
+  --rest-color: #4ea8de;
+  --idle-color: #888;
+  --text: #eee;
+  --text-dim: #999;
+  --btn-bg: #0f3460;
+  --btn-hover: #1a4a7a;
+  --danger: #e74c3c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  min-height: 100dvh;
+}
+
+/* Phase label */
+#phase {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+#phase.work { color: var(--work-color); }
+#phase.rest { color: var(--rest-color); }
+#phase.idle { color: var(--idle-color); }
+
+/* Countdown */
+#countdown {
+  font-size: 7rem;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+#countdown.work { color: var(--work-color); }
+#countdown.rest { color: var(--rest-color); }
+#countdown.idle { color: var(--text-dim); }
+
+/* Round counter */
+#round {
+  font-size: 1rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.controls button {
+  padding: 0.75rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--btn-bg);
+  color: var(--text);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.controls button:active {
+  transform: scale(0.95);
+}
+
+.controls button:hover {
+  background: var(--btn-hover);
+}
+
+#btn-stop {
+  background: var(--danger);
+}
+
+#btn-stop:hover {
+  background: #c0392b;
+}
+
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+/* Settings toggle */
+#settings-toggle {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+#settings-toggle:hover {
+  color: var(--text);
+}
+
+/* Settings panel */
+.settings {
+  display: none;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  width: min(90vw, 320px);
+}
+
+.settings.open {
+  display: block;
+}
+
+.settings h3 {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.setting-row label {
+  font-size: 0.95rem;
+}
+
+.setting-row input {
+  width: 70px;
+  padding: 0.4rem 0.5rem;
+  font-size: 1rem;
+  text-align: center;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.setting-row input:focus {
+  outline: none;
+  border-color: var(--rest-color);
+}
+
+/* Accessibility: focus-visible */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--rest-color);
+  outline-offset: 2px;
+}

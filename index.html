@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Olivier Timer</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a2e">
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Olivier">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="phase" class="idle">Ready</div>
+  <div id="countdown" class="idle">0</div>
+  <div id="round"></div>
+
+  <div class="controls">
+    <button id="btn-start">Start</button>
+    <button id="btn-stop" disabled>Stop</button>
+    <button id="btn-reset" disabled>Reset</button>
+  </div>
+
+  <button id="settings-toggle">Settings</button>
+
+  <div id="settings" class="settings">
+    <h3>Intervals</h3>
+    <div class="setting-row">
+      <label for="input-work">Work (sec)</label>
+      <input id="input-work" type="number" min="1" max="3600" value="45">
+    </div>
+    <div class="setting-row">
+      <label for="input-rest">Rest (sec)</label>
+      <input id="input-rest" type="number" min="1" max="3600" value="10">
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
